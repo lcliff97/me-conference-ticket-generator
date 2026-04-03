@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mass Effect Ticket Generator</title>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+  <body>
+    <main id="app">
+      <div id="formScreen" class="screen screen--active">
+        <div class="container">
+          <header class="header">
+            <h1>Mass Effect Squad Mate Ticket Generator</h1>
+            <p>Select your favourite squad mate and generate their ticket</p>
+          </header>
+
+          <form id="ticketForm" class="form">
+          <div class="form-group">
+            <label for="characterSelect">Choose Squad Member:</label>
+            <select id="characterSelect" class="form-input" required>
+              <option value="">-- Select a Character --</option>
+              <!-- Options will be added by JavaScript -->
+            </select>
+
+            <div class="form-group">
+              <label for="userName">Your Name</label>
+              <input 
+              type="text" 
+              id="userName" 
+              class="form-input" 
+              placeholder="Enter your name"
+              required
+            >
+            </div>
+            <button type="submit" class="btn btn--primary">Generate Ticket</button>
+          </form> 
+        </div>
+      </div>
+
+      <div id="ticketScreen" class="screen">
+      <div class="container">
+        <div id="ticket" class="ticket">
+          <!-- Ticket will be generated here by JavaScript -->
+        </div>
+
+        <button id="generateAnother" class="btn btn--secondary">Generate Another</button>
+      </div>
+    </div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

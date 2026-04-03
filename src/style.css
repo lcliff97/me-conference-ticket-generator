@@ -1,0 +1,669 @@
+/* ================================================
+   MASS EFFECT TICKET GENERATOR - CSS
+   ================================================
+   
+   This file contains all styling for the form and ticket generator.
+   It uses CSS custom properties (variables) for theming, making it
+   easy to swap colors for different characters.
+*/
+
+/* ================================================
+   1. RESET & BASE STYLES
+   ================================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* HTML5 form elements should inherit font from body */
+input,
+select,
+button,
+textarea {
+  font-family: inherit;
+}
+
+/* ================================================
+   2. ROOT & COLOR VARIABLES
+   ================================================
+   
+   CSS custom properties (--variable-name) let us define colors once
+   and reuse them everywhere. When we change the theme, we just
+   update these variables!
+*/
+
+:root {
+  /* Default colors (Shepard N7 theme) */
+  --primary-color: #1a1a2e;
+  --secondary-color: #0f3460;
+  --accent-color: #ff6b35;
+  --text-primary: #ffffff;
+  --text-secondary: #e0e0e0;
+  --border-color: #ff6b35;
+  --gradient-start: #1a1a2e;
+  --gradient-end: #0f3460;
+
+  /* Spacing */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+
+  /* Typography */
+  --font-header: "Courier New", monospace;
+  --font-body:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+
+  /* Border radius */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+
+  /* Transitions */
+  --transition-fast: 0.2s ease-in-out;
+  --transition-normal: 0.3s ease-in-out;
+}
+
+/* ================================================
+   3. BODY & MAIN LAYOUT
+   ================================================ */
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  background: linear-gradient(
+    135deg,
+    var(--gradient-start),
+    var(--gradient-end)
+  );
+  min-height: 100vh;
+  padding: var(--spacing-lg);
+}
+
+/* Container for centered, max-width content */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: var(--spacing-lg);
+}
+
+/* ================================================
+   4. SCREEN MANAGEMENT
+   ================================================
+   
+   We have two screens: form and ticket.
+   Only one should be visible at a time.
+   The "screen--active" class controls visibility.
+*/
+
+.screen {
+  display: none;
+  animation: fadeIn var(--transition-normal);
+}
+
+.screen--active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================================================
+   5. HEADER STYLING
+   ================================================ */
+
+.header {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+  animation: slideDown 0.5s ease-out;
+}
+
+.header h1 {
+  font-family: var(--font-header);
+  font-size: var(--font-size-2xl);
+  margin-bottom: var(--spacing-sm);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--text-primary);
+}
+
+.header p {
+  font-size: var(--font-size-lg);
+  color: var(--text-secondary);
+  font-weight: 300;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================================================
+   6. FORM STYLING
+   ================================================ */
+
+.form {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  backdrop-filter: blur(10px);
+  animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Form group = label + input wrapper */
+.form-group {
+  margin-bottom: var(--spacing-lg);
+}
+
+.form-group:last-child {
+  margin-bottom: 0;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: var(--spacing-sm);
+  font-family: var(--font-header);
+  font-size: var(--font-size-base);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-primary);
+}
+
+/* All form inputs (text, select, etc.) */
+.form-input {
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-size: var(--font-size-base);
+  transition: all var(--transition-normal);
+}
+
+.form-input:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--accent-color);
+  box-shadow: 0 0 10px rgba(255, 107, 53, 0.3);
+}
+
+.form-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Select dropdown specific styling */
+.form-input[type="select"],
+.form-input {
+  cursor: pointer;
+}
+
+/* ================================================
+   7. BUTTON STYLING
+   ================================================ */
+
+.btn {
+  padding: var(--spacing-md) var(--spacing-lg);
+  font-family: var(--font-header);
+  font-size: var(--font-size-base);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  font-weight: 600;
+}
+
+/* Primary button (Generate Ticket) */
+.btn--primary {
+  width: 100%;
+  background: linear-gradient(135deg, var(--accent-color), #ff8c42);
+  color: #000;
+  box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+}
+
+.btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 107, 53, 0.5);
+}
+
+.btn--primary:active {
+  transform: translateY(0);
+}
+
+/* Secondary button (Generate Another) */
+.btn--secondary {
+  margin-top: var(--spacing-lg);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  border: 2px solid var(--accent-color);
+}
+
+.btn--secondary:hover {
+  background: rgba(255, 107, 53, 0.2);
+  transform: translateY(-2px);
+}
+
+/* ================================================
+   8. TICKET STYLING
+   ================================================
+   
+   The ticket card is the main display after form submission.
+   It has a fixed width and displays character info.
+*/
+
+.ticket {
+  background: linear-gradient(
+    135deg,
+    var(--gradient-start),
+    var(--gradient-end)
+  );
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  display: flex;
+  gap: var(--spacing-lg);
+  align-items: center;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  animation: ticketAppear 0.5s ease-out;
+  transition: all var(--transition-normal);
+}
+
+@keyframes ticketAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.ticket:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.6);
+}
+
+/* Character image/portrait on the left */
+.ticket-image {
+  flex-shrink: 0;
+  width: 150px;
+  height: 150px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 3px solid var(--border-color);
+  background: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition-normal);
+}
+
+.ticket-image:hover {
+  transform: scale(1.05);
+}
+
+.ticket-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Right side of ticket - info section */
+.ticket-info {
+  flex: 1;
+}
+
+.ticket-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--spacing-md);
+}
+
+.ticket-title {
+  font-family: var(--font-header);
+  font-size: var(--font-size-xl);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+/* Ticket ID/Number on the right */
+.ticket-id {
+  font-family: var(--font-header);
+  font-size: var(--font-size-sm);
+  color: var(--accent-color);
+  letter-spacing: 2px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-weight: bold;
+}
+
+.ticket-detail {
+  margin-bottom: var(--spacing-sm);
+}
+
+.ticket-detail-label {
+  font-family: var(--font-header);
+  font-size: var(--font-size-sm);
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  letter-spacing: 1px;
+  opacity: 0.8;
+}
+
+.ticket-detail-value {
+  font-size: var(--font-size-base);
+  color: var(--text-primary);
+  margin-top: 0.25rem;
+}
+
+/* ================================================
+   9. CHARACTER THEMES
+   ================================================
+   
+   Each character has a unique theme with their own color scheme.
+   We use data attributes or classes to apply the right theme.
+   
+   Structure: .ticket[data-theme="theme-name"]
+   This changes the CSS variables for that ticket.
+*/
+
+/* N7 - Shepard/FemShep - Black, Blue, Orange */
+.ticket[data-theme="n7"] {
+  --primary-color: #0a0e27;
+  --secondary-color: #1a2a4e;
+  --accent-color: #ff6b35;
+  --border-color: #ff6b35;
+  --gradient-start: #0a0e27;
+  --gradient-end: #1a2a4e;
+}
+
+/* Alliance - Kaidan/Ashley/James - Silver, Navy Blue */
+.ticket[data-theme="alliance"] {
+  --primary-color: #0d1b2a;
+  --secondary-color: #1f3a52;
+  --accent-color: #c0c0c0;
+  --border-color: #c0c0c0;
+  --gradient-start: #0d1b2a;
+  --gradient-end: #1f3a52;
+}
+
+/* Cerberus - Jacob/Miranda - Yellow, Black */
+.ticket[data-theme="cerberus"] {
+  --primary-color: #1a1a1a;
+  --secondary-color: #2a2a2a;
+  --accent-color: #ffd700;
+  --border-color: #ffd700;
+  --gradient-start: #1a1a1a;
+  --gradient-end: #2a2a2a;
+}
+
+/* Tuchanka - Wrex/Grunt - Dusty Orange, Sandy Hues */
+.ticket[data-theme="tuchanka"] {
+  --primary-color: #3d2817;
+  --secondary-color: #5c3d2e;
+  --accent-color: #cc7a3e;
+  --border-color: #cc7a3e;
+  --gradient-start: #3d2817;
+  --gradient-end: #5c3d2e;
+}
+
+/* Blue Suns - Zaeed - Blue and White */
+.ticket[data-theme="blue-suns"] {
+  --primary-color: #0f1f35;
+  --secondary-color: #1a3a5c;
+  --accent-color: #ffffff;
+  --border-color: #ffffff;
+  --gradient-start: #0f1f35;
+  --gradient-end: #1a3a5c;
+}
+
+/* Omega - Mordin - Neon Red, Orange, Black */
+.ticket[data-theme="omega"] {
+  --primary-color: #1a0a0a;
+  --secondary-color: #3a1a1a;
+  --accent-color: #ff3333;
+  --border-color: #ff3333;
+  --gradient-start: #1a0a0a;
+  --gradient-end: #3a1a1a;
+}
+
+/* Palaven - Garrus - Silver, White, Orange, Blue */
+.ticket[data-theme="palaven"] {
+  --primary-color: #0f1a2a;
+  --secondary-color: #1a2a3a;
+  --accent-color: #ff7b3d;
+  --border-color: #ff7b3d;
+  --gradient-start: #0f1a2a;
+  --gradient-end: #1a2a3a;
+}
+
+/* Thessia - Liara/Samara/Morinth - Purple, Light Blues, White */
+.ticket[data-theme="thessia"] {
+  --primary-color: #1a0f2e;
+  --secondary-color: #2a1a4e;
+  --accent-color: #9d7ed6;
+  --border-color: #9d7ed6;
+  --gradient-start: #1a0f2e;
+  --gradient-end: #2a1a4e;
+}
+
+/* Prothean VI - Javik - Neon Green, Red Hues */
+.ticket[data-theme="prothean"] {
+  --primary-color: #0a1a0f;
+  --secondary-color: #1a2a1f;
+  --accent-color: #00ff00;
+  --border-color: #00ff00;
+  --gradient-start: #0a1a0f;
+  --gradient-end: #1a2a1f;
+}
+
+/* Migrant Fleet - Tali - Deep Purples, Dark Blue, Black */
+.ticket[data-theme="migrant-fleet"] {
+  --primary-color: #0a051a;
+  --secondary-color: #1a0f2a;
+  --accent-color: #7d5ba6;
+  --border-color: #7d5ba6;
+  --gradient-start: #0a051a;
+  --gradient-end: #1a0f2a;
+}
+
+/* Geth - Legion - Dark Grey, White, Light Blue */
+.ticket[data-theme="geth"] {
+  --primary-color: #1a1a1f;
+  --secondary-color: #2a2a35;
+  --accent-color: #a0d8ff;
+  --border-color: #a0d8ff;
+  --gradient-start: #1a1a1f;
+  --gradient-end: #2a2a35;
+}
+
+/* Shadow Broker - Kasumi - Black, White, Grey, Purple */
+.ticket[data-theme="shadow-broker"] {
+  --primary-color: #0f0f15;
+  --secondary-color: #1a1a25;
+  --accent-color: #9d5eff;
+  --border-color: #9d5eff;
+  --gradient-start: #0f0f15;
+  --gradient-end: #1a1a25;
+}
+
+/* Drell - Thane - Black, Green, Red */
+.ticket[data-theme="drell"] {
+  --primary-color: #0a0f0f;
+  --secondary-color: #1a2020;
+  --accent-color: #2dff2d;
+  --border-color: #2dff2d;
+  --gradient-start: #0a0f0f;
+  --gradient-end: #1a2020;
+}
+
+/* Biotics - Jack - Dark Red, Black, Grey */
+.ticket[data-theme="biotic"] {
+  --primary-color: #2a0a0a;
+  --secondary-color: #3a1a1a;
+  --accent-color: #ff4d4d;
+  --border-color: #ff4d4d;
+  --gradient-start: #2a0a0a;
+  --gradient-end: #3a1a1a;
+}
+
+/* EDI - Silver, Multiple Blues (Mass Effect Relay) */
+.ticket[data-theme="edi"] {
+  --primary-color: #0a0f1a;
+  --secondary-color: #1a2540;
+  --accent-color: #40b0ff;
+  --border-color: #40b0ff;
+  --gradient-start: #0a0f1a;
+  --gradient-end: #1a2540;
+}
+
+/* ================================================
+   10. RESPONSIVE DESIGN
+   ================================================
+   
+   Mobile-first approach: base styles are mobile,
+   then we enhance for larger screens.
+*/
+
+@media (max-width: 768px) {
+  .container {
+    padding: var(--spacing-md);
+  }
+
+  .header h1 {
+    font-size: var(--font-size-xl);
+  }
+
+  .header p {
+    font-size: var(--font-size-base);
+  }
+
+  .form {
+    padding: var(--spacing-md);
+  }
+
+  /* Stack ticket image and info vertically on mobile */
+  .ticket {
+    flex-direction: column;
+    padding: var(--spacing-md);
+  }
+
+  .ticket-image {
+    width: 120px;
+    height: 120px;
+  }
+
+  .ticket-id {
+    writing-mode: horizontal-tb;
+    transform: none;
+    margin-bottom: var(--spacing-md);
+  }
+
+  .btn {
+    padding: var(--spacing-md) var(--spacing-md);
+    font-size: var(--font-size-sm);
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: var(--spacing-sm);
+  }
+
+  .container {
+    padding: var(--spacing-sm);
+  }
+
+  .header h1 {
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .header p {
+    font-size: var(--font-size-sm);
+  }
+
+  .form {
+    padding: var(--spacing-md);
+  }
+
+  .form-group {
+    margin-bottom: var(--spacing-md);
+  }
+
+  .ticket-image {
+    width: 100px;
+    height: 100px;
+  }
+
+  .ticket-title {
+    font-size: var(--font-size-base);
+  }
+
+  .ticket-detail-value {
+    font-size: var(--font-size-sm);
+  }
+}
+
+/* ================================================
+   11. ACCESSIBILITY & UTILITIES
+   ================================================ */
+
+/* Focus visible for keyboard navigation */
+.form-input:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
